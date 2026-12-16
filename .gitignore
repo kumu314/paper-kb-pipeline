@@ -1,0 +1,12 @@
+# Data red line: databases never enter git
+*.db
+*.db.wal
+*.bak*
+data/
+logs/
+
+__pycache__/
+*.pyc
+
+.env
+.env.*
