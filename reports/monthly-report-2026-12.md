@@ -1,56 +1,56 @@
 # 月报底稿 2026-12（自动生成，人审后可发布）
 
-- 本月入库 7469 篇 / 覆盖 15 个发布日（部分月，含索引滞后），上一月：2026-11
+- 本月入库 7981 篇 / 覆盖 16 个发布日（部分月，含索引滞后），上一月：2026-11
 - ⚠️ 采样深度声明：2026-10 月为浅采样回溯（历史窗口受 --per-topic 上限约束），最近月份为深采样。**两月速率对比当前主要反映采样深度差异，不代表领域真实增速**；自两个连续月份达到同等采样深度起，速率对比才具解读价值。
 
 ## 类目分布
 | 类目 | 本月 | 上月 | 变化 |
 |---|---|---|---|
-| cs.CV | 2226 | 2675 | -17% |
-| cs.LG | 1426 | 1834 | -22% |
-| cs.AI | 1164 | 1381 | -16% |
-| cs.CL | 753 | 1458 | -48% |
-| cs.CR | 499 | 787 | -37% |
-| cs.RO | 303 | 395 | -23% |
-| stat.ML | 147 | 158 | -7% |
-| cs.SE | 74 | 121 | -39% |
-| cs.DC | 53 | 57 | -7% |
-| quant-ph | 53 | 64 | -17% |
+| cs.CV | 2361 | 2675 | -12% |
+| cs.LG | 1546 | 1834 | -16% |
+| cs.AI | 1221 | 1381 | -12% |
+| cs.CL | 796 | 1458 | -45% |
+| cs.CR | 545 | 787 | -31% |
+| cs.RO | 322 | 395 | -18% |
+| stat.ML | 156 | 158 | -1% |
+| cs.SE | 84 | 121 | -31% |
+| eess.IV | 59 | 79 | -25% |
+| quant-ph | 59 | 64 | -8% |
 
 ## 主题热度（标题+摘要正则）
 | 主题 | 本月 | 上月 | 速率变化 |
 |---|---|---|---|
-| 视觉/多模态 | 2906 | 3669 | +58%/day |
-| 对齐/训练 | 1448 | 2009 | +44%/day |
-| 评测/Benchmark | 1273 | 1940 | +31%/day |
-| Agent/多智能体 | 1230 | 1763 | +40%/day |
-| RAG/检索 | 738 | 977 | +51%/day |
-| 推理/CoT | 668 | 876 | +53%/day |
-| 安全/对抗 | 631 | 1027 | +23%/day |
+| 视觉/多模态 | 3096 | 3669 | +58%/day |
+| 对齐/训练 | 1547 | 2009 | +44%/day |
+| 评测/Benchmark | 1350 | 1940 | +30%/day |
+| Agent/多智能体 | 1328 | 1763 | +41%/day |
+| RAG/检索 | 782 | 977 | +50%/day |
+| 推理/CoT | 708 | 876 | +52%/day |
+| 安全/对抗 | 680 | 1027 | +24%/day |
 
 ## 本月最高产作者 Top10
-- Hao Wang（23 篇）
-- Lei Zhang（21 篇）
-- Yu Wang（21 篇）
-- Hao Chen（20 篇）
+- Hao Wang（25 篇）
+- Hao Chen（23 篇）
+- Lei Zhang（22 篇）
+- Yu Wang（22 篇）
 - Seungryong Kim（17 篇）
+- Xin Zhang（17 篇）
 - Bo Li（16 篇）
-- Xin Zhang（16 篇）
+- Wei Wang（16 篇）
+- Yang Liu（16 篇）
 - Jie Zhang（15 篇）
-- Wei Wang（15 篇）
-- Lei Wang（14 篇）
 
 ## 本月最新 10 篇
-- [cs.CV] ReSight: Agentic Tracking for Referring Video Object Segmentation · 2026-12-15 · https://arxiv.org/abs/2612.25148
-- [cs.CV] MapSplat: Feed-Forward Geometry Beyond Visible Surfaces · 2026-12-15 · https://arxiv.org/abs/2612.25145
-- [cs.RO] PokeBot: Physics-Ready Digital Twins from a Phone and a Poke · 2026-12-15 · https://arxiv.org/abs/2612.25144
-- [cs.CV] SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refineme · 2026-12-15 · https://arxiv.org/abs/2612.25141
-- [cs.CV] Tour the World Using Internet Photos · 2026-12-15 · https://arxiv.org/abs/2612.25140
-- [cs.CV] BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget · 2026-12-15 · https://arxiv.org/abs/2612.25139
-- [cs.CV] SELFPro: Single Image to Editable Element-Level Facade Programs · 2026-12-15 · https://arxiv.org/abs/2612.25137
-- [cs.CV] OSKA: Open-Schema Skeleton Construction for Diverse Animal Anatomy · 2026-12-15 · https://arxiv.org/abs/2612.25136
-- [cs.AI] The Case for Machine Cognition · 2026-12-15 · https://arxiv.org/abs/2612.25135
-- [hep-ex] Training for Track & Field: A Benchmark of Machine-Learning-Based Track Find · 2026-12-15 · https://arxiv.org/abs/2612.25133
+- [cs.SD] DeFormer: Latent-Based Music Source Separation Beyond Four Stems · 2026-12-16 · https://arxiv.org/abs/2612.27220
+- [cs.CV] Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Gene · 2026-12-16 · https://arxiv.org/abs/2612.27215
+- [cs.LG] Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Developme · 2026-12-16 · https://arxiv.org/abs/2612.27214
+- [physics.flu-dyn] Data-Free Training of Neural Network Subgrid-Scale Models via Online Optimiz · 2026-12-16 · https://arxiv.org/abs/2612.27198
+- [cs.CL] Conformal Prediction Under Calibration Data Leakage in Language Models · 2026-12-16 · https://arxiv.org/abs/2612.27189
+- [cs.CR] The Synchronic Web: Version 2 · 2026-12-16 · https://arxiv.org/abs/2612.27152
+- [cs.LG] Prediction-Powered Corpus Mining: Coverage-Valid Statistics from Scarce Labe · 2026-12-16 · https://arxiv.org/abs/2612.27149
+- [cs.CR] PathMark: Structured Encoding and Two-Stage List Decoding for Multi-Bit LLM  · 2026-12-16 · https://arxiv.org/abs/2612.27116
+- [cs.LG] Feature Selection for Trajectory Inference · 2026-12-16 · https://arxiv.org/abs/2612.27113
+- [cs.LG] NIFTSy: Combining Private Tabular Synthesis with Context-Aware Language Mode · 2026-12-16 · https://arxiv.org/abs/2612.27110
 
 ---
 *由 kg_query.py report 命令从 kg.db 现算生成；数字可复跑。同名作者未消歧。*

@@ -4,8 +4,8 @@
 A small, dependency-light pipeline that turns the daily arXiv stream into a queryable
 SQLite knowledge base + knowledge graph + monthly intelligence reports.
 
-18,456 papers collected in production (Oct–Dec 2026) · 64,620 author nodes ·
-587,783 co-author edges · 17-label taxonomy · OpenAlex citation layer.
+18,968 papers collected in production (Oct–Dec 2026) · 66,165 author nodes ·
+603,082 co-author edges · 17-label taxonomy · OpenAlex citation layer.
 
 ---
 

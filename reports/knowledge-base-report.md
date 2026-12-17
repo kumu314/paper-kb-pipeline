@@ -9,27 +9,27 @@
 
 | layer | contents | size |
 |---|---|---|
-| papers | full metadata (title/authors/abstract/categories/dates) | **18,456** |
-| full-text index | FTS5 on title+abstract | 18,456 rows |
-| graph nodes | paper 18,456 · **author 64,620** · category 129 · theme 7 | **83,212** |
-| graph edges | authored_by 93,987 · **co_author 587,783** · in_category 34,141 · in_theme 22,659 | **738,570** |
-| classification | 17-label multi-label taxonomy | 52,661 labels · avg 2.85/paper · 880 unclassified (4.8%) |
-| citations | OpenAlex `cited_by_count` | 15,496 / 18,456 = **84.0%** |
-| snapshots | monthly month × category / month × theme | 2026-10 (24 days) · 2026-11 (30 days) · 2026-12 (15 days) |
+| papers | full metadata (title/authors/abstract/categories/dates) | **18,968** |
+| full-text index | FTS5 on title+abstract | 18,968 rows |
+| graph nodes | paper 18,968 · **author 66,165** · category 130 · theme 7 | **85,270** |
+| graph edges | authored_by 96,728 · **co_author 603,082** · in_category 35,104 · in_theme 23,256 | **758,170** |
+| classification | 17-label multi-label taxonomy | 54,085 labels · avg 2.85/paper · 904 unclassified (4.8%) |
+| citations | OpenAlex `cited_by_count` | 15,496 / 18,968 = **81.7%** |
+| snapshots | monthly month × category / month × theme | 2026-10 (24 days) · 2026-11 (30 days) · 2026-12 (16 days) |
 
-Published range: 2026-10-08 → 2026-12-15 (arXiv search index lags 3–4 days).
+Published range: 2026-10-08 → 2026-12-16 (arXiv search index lags 3–4 days).
 
 ## 2. The four graph edge kinds
 
-1. **authored_by** — paper → author (93,987). Author nodes carry paper counts as metadata.
-2. **co_author** — author ↔ author (587,783, `weight` = number of shared papers).
-3. **in_category** — paper → arXiv category (34,141), 129 categories incl. cross-lists.
-4. **in_theme** — paper → coarse theme (22,659), 7 themes via regex on title+first-600-chars.
+1. **authored_by** — paper → author (96,728). Author nodes carry paper counts as metadata.
+2. **co_author** — author ↔ author (603,082, `weight` = number of shared papers).
+3. **in_category** — paper → arXiv category (35,104), 130 categories incl. cross-lists.
+4. **in_theme** — paper → coarse theme (23,256), 7 themes via regex on title+first-600-chars.
 
 ## 3. Observations (recomputed from kg.db)
 
 **Monthly rate** (papers per day): 2026-11 = 9,965 papers / 30 days = 332.2/day;
-2026-12 (partial, 15 days) = 7,469 papers / 15 days = **497.9/day**.
+2026-12 (partial, 16 days) = 7,981 papers / 16 days = **498.8/day**.
 
 > Sampling-depth caveat: earlier cross-month comparisons were distorted by catch-up
 > sampling depth (shallow backfill vs deep recent window). After two deep catch-up
