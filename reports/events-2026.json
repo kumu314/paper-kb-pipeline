@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "compiled": "2026-12-27",
+    "scope": "2026 AI 研究相关事件（会议截稿/录用/会期 + 主要模型发布）",
+    "sources": "官方会议网站（neurips.cc / icml.cc / iclr.cc / thecvf.com / aaai.org / emnlp.org）+ 官方公司新闻室（openai.com / anthropic.com / deepmind.google）",
+    "coverage_note": "会议日期为官方页面原文（AoE 时区，含 2025 年底截稿对应 2026 年会议）；模型发布只覆盖官方新闻室首页可见的近期条目（2026-11/12），全年完整清单待补"
+  },
+  "events": [
+    {
+      "date": "2025-08-01",
+      "type": "deadline",
+      "name": "AAAI-26 full paper deadline",
+      "source": "https://aaai.org/conference/aaai/aaai-26/"
+    },
+    {
+      "date": "2025-09-24",
+      "type": "deadline",
+      "name": "ICLR 2026 paper submission deadline",
+      "source": "https://iclr.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2025-11-13",
+      "type": "deadline",
+      "name": "CVPR 2026 paper submission deadline",
+      "source": "https://cvpr.thecvf.com/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-01-20",
+      "end": "2026-01-27",
+      "type": "conference",
+      "name": "AAAI-26",
+      "source": "https://aaai.org/conference/aaai/aaai-26/"
+    },
+    {
+      "date": "2026-01-23",
+      "type": "deadline",
+      "name": "ICML 2026 abstract deadline",
+      "source": "https://icml.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-01-25",
+      "type": "decision",
+      "name": "ICLR 2026 decision notification",
+      "source": "https://iclr.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-01-28",
+      "type": "deadline",
+      "name": "ICML 2026 full paper deadline",
+      "source": "https://icml.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-02-20",
+      "type": "decision",
+      "name": "CVPR 2026 final decisions",
+      "source": "https://cvpr.thecvf.com/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-04-23",
+      "end": "2026-04-25",
+      "type": "conference",
+      "name": "ICLR 2026",
+      "source": "https://iclr.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-04-30",
+      "type": "decision",
+      "name": "ICML 2026 author notification",
+      "source": "https://icml.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-05-04",
+      "type": "deadline",
+      "name": "NeurIPS 2026 abstract deadline",
+      "source": "https://neurips.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-05-06",
+      "type": "deadline",
+      "name": "NeurIPS 2026 full paper deadline",
+      "source": "https://neurips.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-05-25",
+      "type": "deadline",
+      "name": "EMNLP 2026 ARR submission deadline",
+      "source": "https://2026.emnlp.org/"
+    },
+    {
+      "date": "2026-06-05",
+      "end": "2026-06-07",
+      "type": "conference",
+      "name": "CVPR 2026",
+      "source": "https://cvpr.thecvf.com/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-07-07",
+      "end": "2026-07-09",
+      "type": "conference",
+      "name": "ICML 2026",
+      "source": "https://icml.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-07-21",
+      "type": "deadline",
+      "name": "AAAI-27 abstract deadline",
+      "source": "https://aaai.org/conference/aaai/aaai-27/"
+    },
+    {
+      "date": "2026-07-28",
+      "type": "deadline",
+      "name": "AAAI-27 full paper deadline",
+      "source": "https://aaai.org/conference/aaai/aaai-27/"
+    },
+    {
+      "date": "2026-08-20",
+      "type": "decision",
+      "name": "EMNLP 2026 notification",
+      "source": "https://2026.emnlp.org/"
+    },
+    {
+      "date": "2026-09-24",
+      "type": "decision",
+      "name": "NeurIPS 2026 author notification",
+      "source": "https://neurips.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-09-25",
+      "type": "deadline",
+      "name": "ICLR 2027 paper submission deadline",
+      "source": "https://iclr.cc/Conferences/2027/Dates"
+    },
+    {
+      "date": "2026-10-24",
+      "end": "2026-10-29",
+      "type": "conference",
+      "name": "EMNLP 2026",
+      "source": "https://2026.emnlp.org/"
+    },
+    {
+      "date": "2026-11",
+      "type": "product_release",
+      "name": "Gemini 4 Carbon (Google DeepMind)",
+      "source": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "date": "2026-11",
+      "type": "product_release",
+      "name": "Gemini 4 Hydrogen (Google DeepMind)",
+      "source": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "date": "2026-11",
+      "type": "product_release",
+      "name": "Gemini 4 Neon (Google DeepMind)",
+      "source": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "date": "2026-11",
+      "type": "product_release",
+      "name": "Genie 4 (Google DeepMind)",
+      "source": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "date": "2026-11",
+      "type": "product_release",
+      "name": "Gemini Robotics 2.5 (Google DeepMind)",
+      "source": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "date": "2026-11",
+      "type": "product_release",
+      "name": "AlphaProof Code (Google DeepMind)",
+      "source": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "date": "2026-11",
+      "type": "product_release",
+      "name": "AlphaGenome 2 (Google DeepMind)",
+      "source": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "date": "2026-11-16",
+      "type": "deadline",
+      "name": "CVPR 2027 paper submission deadline",
+      "source": "https://cvpr.thecvf.com/Conferences/2027/Dates"
+    },
+    {
+      "date": "2026-11-30",
+      "type": "decision",
+      "name": "AAAI-27 final acceptance notification",
+      "source": "https://aaai.org/conference/aaai/aaai-27/"
+    },
+    {
+      "date": "2026-12",
+      "type": "product_release",
+      "name": "Gemini Helium / Gemini 4 / Gemini 4 Live (Google DeepMind)",
+      "source": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "date": "2026-12",
+      "type": "product_release",
+      "name": "Nano Banana 3 / Lyria 4 / Gemini Decision 2 (Google DeepMind)",
+      "source": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "date": "2026-12",
+      "type": "product_release",
+      "name": "AlphaFold Kinome / CellGemma (Google DeepMind)",
+      "source": "https://deepmind.google/discover/blog/"
+    },
+    {
+      "date": "2026-12-06",
+      "end": "2026-12-12",
+      "type": "conference",
+      "name": "NeurIPS 2026",
+      "source": "https://neurips.cc/Conferences/2026/Dates"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "decision",
+      "name": "ICLR 2027 final decisions",
+      "source": "https://iclr.cc/Conferences/2027/Dates"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "product_release",
+      "name": "Claude Conjectures (Anthropic)",
+      "source": "https://www.anthropic.com/news"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "product_release",
+      "name": "Claude Opus 5.6 / Claude Sonnet 5.6 (Anthropic)",
+      "source": "https://www.anthropic.com/news"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "product_release",
+      "name": "GPT-6.2 Cyber (OpenAI)",
+      "source": "https://openai.com/news/"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "product_release",
+      "name": "GPT-Ada / GPT-6.3 Astra (OpenAI)",
+      "source": "https://openai.com/news/"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "product_release",
+      "name": "OpenAI Voyager (OpenAI)",
+      "source": "https://openai.com/news/"
+    }
+  ]
+}
