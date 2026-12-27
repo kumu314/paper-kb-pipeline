@@ -71,10 +71,26 @@ def main():
     dcon = duckdb.connect(src, read_only=True, config={"memory_limit": "2GB"})
     papers = dcon.execute("""
         select arxiv_id, title, authors, abstract, categories, primary_category,
-               published, updated, pdf_url, html_url, collected_at
+               published, updated, pdf_url, html_url, collected_at,
+               comment, journal_ref, doi
         from papers order by published
     """).fetchall()
     dcon.close()
+
+    # disk-space guard: abort BEFORE touching the existing kg.db if the target volume
+    # cannot hold the rebuilt database (~13 KB/paper observed at 19k papers, linear scaling)
+    import os
+    import shutil
+    out_dir = os.path.dirname(os.path.abspath(out)) or "."
+    need = len(papers) * 14000
+    try:
+        free = shutil.disk_usage(out_dir).free
+    except OSError:
+        free = None
+    if free is not None and free < need:
+        print(f"[ABORT] disk free {free/1e9:.2f} GB < estimated rebuild need {need/1e9:.2f} GB "
+              f"({len(papers)} papers); existing kg.db left untouched", flush=True)
+        sys.exit(1)
 
     con = sqlite3.connect(out)
     cur = con.cursor()
@@ -105,7 +121,10 @@ def main():
         updated text,
         pdf_url text,
         html_url text,
-        collected_at text
+        collected_at text,
+        comment text,
+        journal_ref text,
+        doi text
     );
     create virtual table papers_fts using fts5(arxiv_id, title, abstract, tokenize='unicode61');
     create table nodes (
@@ -171,9 +190,9 @@ def main():
     label_counter = Counter()
     n_unlabeled = 0
     label_sum = 0
-    for (aid, title, authors, abstract, cats, pc, pub, upd, pdf, html, coll) in papers:
+    for (aid, title, authors, abstract, cats, pc, pub, upd, pdf, html, coll, cm, jr, doi) in papers:
         rows.append((aid, title, json.dumps(authors or []), abstract,
-                     json.dumps(cats or []), pc, str(pub), str(upd), pdf, html, str(coll)))
+                     json.dumps(cats or []), pc, str(pub), str(upd), pdf, html, str(coll), cm, jr, doi))
         fts_rows.append((aid, title, abstract or ""))
         mon = str(pub)[:7]
         month_days[mon].add(str(pub)[:10])
@@ -209,7 +228,7 @@ def main():
                 pair = (a, b) if a < b else (b, a)
                 coauth[pair[0]][pair[1]] += 1
 
-    cur.executemany("insert into papers values (?,?,?,?,?,?,?,?,?,?,?)", rows)
+    cur.executemany("insert into papers values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
     cur.executemany("insert into papers_fts values (?,?,?)", fts_rows)
 
     # author nodes + co-author edges

@@ -24,7 +24,7 @@ import arxiv
 import duckdb
 
 DB = Path(__file__).resolve().parent / "data" / "intelligence.db"
-TOPICS = ["cs.AI", "cs.LG", "cs.CL", "cs.CV", "cs.CR", "q-fin.QM"]
+TOPICS = ["cs.AI", "cs.LG", "cs.CL", "cs.CV", "cs.CR", "q-fin.TR"]
 
 CREATE_SQL = """
 CREATE TABLE IF NOT EXISTS papers (
@@ -43,6 +43,9 @@ CREATE TABLE IF NOT EXISTS papers (
     ai_summary TEXT,
     ai_tags TEXT[],
     relevance_score REAL,
+    comment TEXT,
+    journal_ref TEXT,
+    doi TEXT,
     collected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_papers_updated ON papers(updated);
@@ -52,8 +55,9 @@ CREATE INDEX IF NOT EXISTS idx_papers_categories ON papers(primary_category);
 INSERT_SQL = """
 INSERT OR IGNORE INTO papers
     (arxiv_id, title, authors, abstract, categories, primary_category,
-     published, updated, pdf_url, html_url, link_count, collected_at)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
+     published, updated, pdf_url, html_url, link_count, collected_at,
+     comment, journal_ref, doi)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)
 """
 
 
@@ -114,6 +118,9 @@ def main() -> int:
                     str(r.pdf_url) if r.pdf_url else None,
                     f"https://arxiv.org/abs/{pid}",
                     now,
+                    getattr(r, "comment", None) or None,
+                    getattr(r, "journal_ref", None) or None,
+                    getattr(r, "doi", None) or None,
                 ))
         except Exception as e:
             print(f"[warn] topic {topic} failed: {type(e).__name__}: {e}", flush=True)

@@ -41,7 +41,37 @@ def main():
     con = sqlite3.connect(DB)
     con.row_factory = sqlite3.Row
 
-    if cmd == "top-cited":
+    if cmd == "accepted":
+        # papers whose arXiv comment mentions acceptance at a conference (author-reported)
+        kw = rest[0] if rest else ""
+        rows = q(con, """select p.arxiv_id, p.title, p.published, p.comment
+                         from papers p where p.comment is not null
+                         order by p.published desc limit ?""", [limit])
+        import re as _re
+        pats = [r"accepted", r"\baccept\b", r"to appear", r"published in"]
+        seen = 0
+        for r in rows:
+            cm = r["comment"] or ""
+            if kw and kw.lower() not in cm.lower():
+                continue
+            if not any(_re.search(p, cm, _re.I) for p in pats):
+                continue
+            print(f"[{r['published'][:10]}] {r['arxiv_id']}  {r['title'][:70]}")
+            print(f"    {cm[:110]}")
+            seen += 1
+        print(f"-- {seen} acceptance mentions (of {len(rows)} comments scanned)")
+    elif cmd == "code":
+        kw = rest[0] if rest else ""
+        rows = q(con, """select p.arxiv_id, p.title, p.comment
+                         from papers p where p.comment like '%github.com/%'
+                         order by p.published desc limit ?""", [limit])
+        for r in rows:
+            cm = r["comment"] or ""
+            if kw and kw.lower() not in cm.lower():
+                continue
+            print(f"  {r['arxiv_id']}  {r['title'][:60]}  |  {cm[:90]}")
+        print(f"-- {len(rows)} papers with GitHub links in comment")
+    elif cmd == "top-cited":
         rows = q(con, """select p.arxiv_id, p.title, p.published, c.cited_by_count
                          from citations c join papers p on p.arxiv_id=c.arxiv_id
                          order by c.cited_by_count desc limit ?""", [limit])
