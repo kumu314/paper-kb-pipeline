@@ -17,7 +17,9 @@ Subcommands:
   report <YYYY-MM> [outfile.md]  - monthly report draft
 Usage: python -I kg_query.py <cmd> [args...] [--db kg.db]
 """
+import argparse
 import json
+from pathlib import Path
 import sqlite3
 import sys
 
@@ -28,17 +30,38 @@ def q(con, sql, args=()):
     return con.execute(sql, args).fetchall()
 
 
+def coauthor_rows(con, name, limit):
+    # Each collaboration is stored only once, with the names in lexical order.
+    return q(con, """select dst as colleague, weight from edges where kind='co_author' and src=?
+                     union all
+                     select src as colleague, weight from edges where kind='co_author' and dst=? and src<>dst
+                     order by weight desc, colleague limit ?""", [name, name, limit])
+
+
 def main():
-    args = [a for a in sys.argv[1:] if a != "--db"]
-    global DB
-    if len(args) and args[-1].endswith(".db") and args[-2:] and args[-2] == "--db":
-        DB = args.pop()
-    if not args:
-        print(__doc__)
-        return 1
-    cmd, rest = args[0], args[1:]
-    limit = int(rest[1]) if len(rest) > 1 and rest[1].isdigit() else 10
-    con = sqlite3.connect(DB)
+    cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    cli.add_argument("--db", default=DB, help="existing SQLite knowledge base (default: kg.db)")
+    cli.add_argument("cmd")
+    cli.add_argument("rest", nargs="*")
+    options = cli.parse_intermixed_args()
+    cmd, rest = options.cmd, options.rest
+    if cmd in {"search", "label", "author", "coauthors", "theme", "category", "report"} and not rest:
+        cli.error(f"{cmd} requires an argument")
+    if cmd == "search" and not rest[0].strip():
+        cli.error("search needs a nonempty keyword")
+    if cmd in {"top-cited", "top-authors", "top-coauthor-pairs"}:
+        raw_limit = rest[0] if rest else None
+    else:
+        raw_limit = rest[1] if len(rest) > 1 and cmd != "report" else None
+    if raw_limit is not None and (not raw_limit.isdecimal() or int(raw_limit) < 1):
+        cli.error("result limit must be a positive integer")
+    limit = int(raw_limit) if raw_limit is not None else 10
+    database = Path(options.db).resolve()
+    try:
+        con = sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)
+    except sqlite3.OperationalError as exc:
+        print(f"cannot open knowledge base {database}: {exc}", file=sys.stderr)
+        return 2
     con.row_factory = sqlite3.Row
 
     if cmd == "accepted":
@@ -101,10 +124,17 @@ def main():
             print(f"{k}: {v}")
     elif cmd == "search":
         kw = rest[0]
+        # CLI keywords are text, not FTS syntax. Quote both alternatives so
+        # hyphenated terms, C++, embedded quotes and operator words stay literal.
+        quote_term = lambda term: '"' + term.replace('"', '""') + '"'
+        terms = kw.split()
+        expression = quote_term(kw)
+        if len(terms) > 1:
+            expression += " OR (" + " AND ".join(map(quote_term, terms)) + ")"
         rows = q(con, """select p.arxiv_id, p.title, p.authors, p.published
                          from papers_fts f join papers p on p.arxiv_id = f.arxiv_id
                          where papers_fts match ? order by rank limit ?""",
-                  [f'"{kw}" OR {kw}', limit])
+                  [expression, limit])
         for r in rows:
             print(f"[{r['published'][:10]}] {r['arxiv_id']}  {r['title'][:90]}")
             print(f"    authors: {', '.join(json.loads(r['authors'])[:4])}")
@@ -117,16 +147,11 @@ def main():
         print(f"{name}: {len(papers)} papers (showing up to {limit})")
         for p in papers:
             print(f"  [{p['published'][:10]}] {p['arxiv_id']}  {p['title'][:80]}")
-        co = q(con, """select dst, weight from edges
-                       where kind='co_author' and src=? order by weight desc limit 5""", [name])
-        print("  top co-authors: " + ", ".join(f"{c['dst']}({int(c['weight'])})" for c in co))
+        co = coauthor_rows(con, name, 5)
+        print("  top co-authors: " + ", ".join(f"{row['colleague']}({int(row['weight'])})" for row in co))
     elif cmd == "coauthors":
-        name = rest[0]
-        rows = q(con, """select dst, weight from edges
-                         where kind='co_author' and src=? order by weight desc limit ?""",
-                 [name, limit])
-        for r in rows:
-            print(f"{int(r['weight']):3d}x  {r['dst']}")
+        for row in coauthor_rows(con, rest[0], limit):
+            print(f"{int(row['weight']):3d}x  {row['colleague']}")
     elif cmd == "theme":
         th = rest[0]
         rows = q(con, """select p.arxiv_id, p.title, p.published, p.primary_category

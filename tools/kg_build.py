@@ -92,18 +92,18 @@ def main():
               f"({len(papers)} papers); existing kg.db left untouched", flush=True)
         sys.exit(1)
 
-    con = sqlite3.connect(out)
+    from contextlib import closing
+    with closing(sqlite3.connect(out)) as con, con:
+        totals = rebuild(con, papers, src)
+    print("[DONE] kg.db built:", json.dumps(totals, ensure_ascii=False, indent=1))
+
+
+def rebuild(con, papers, src):
     cur = con.cursor()
-    # preserve enrichment layer across rebuild (citations are fetched externally, not derivable from papers)
-    prior_citations = []
-    try:
-        prior_citations = cur.execute(
-            "select arxiv_id, cited_by_count, publication_year, fetched_at from citations").fetchall()
-    except sqlite3.OperationalError:
-        pass
-    if prior_citations:
-        print(f"[keep] carrying {len(prior_citations)} citation rows across rebuild", flush=True)
+    # executescript implicitly commits a prior transaction: begin INSIDE the script
+    # so table drops, schema creation and data writes form one rollback unit.
     cur.executescript("""
+    begin immediate;
     drop table if exists papers;
     drop table if exists papers_fts;
     drop table if exists nodes;
@@ -268,8 +268,7 @@ def main():
     cur.executemany("insert or replace into paper_labels values (?,?)", label_rows)
     cur.executemany("insert or replace into label_stats values (?,?)",
                     sorted(label_counter.items(), key=lambda x: -x[1]))
-    # enrichment layer restore
-    cur.executemany("insert or replace into citations values (?,?,?,?)", prior_citations)
+    # citations is not dropped or rewritten: externally enriched rows survive rebuild.
     months_covered = ",".join(sorted(month_days.keys()))
     month_day_counts = ",".join(f"{m}:{len(d)}" for m, d in sorted(month_days.items()))
 
@@ -296,9 +295,7 @@ def main():
     }
     cur.execute("create table kg_stats (key text primary key, value text)")
     cur.executemany("insert into kg_stats values (?,?)", list(totals.items()))
-    con.commit()
-    con.close()
-    print("[DONE] kg.db built:", json.dumps(totals, ensure_ascii=False, indent=1))
+    return totals
 
 
 if __name__ == "__main__":
