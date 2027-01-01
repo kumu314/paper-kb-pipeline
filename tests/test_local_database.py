@@ -37,6 +37,20 @@ class LocalDatabaseCLI(unittest.TestCase):
         self.assertFalse((self.work / "kg.db").exists())
         self.assertNotIn("Traceback", result.stderr)
 
+    def test_coauthors_are_symmetric_without_double_counting(self):
+        out = self.work / "graph.db"
+        with sqlite3.connect(out) as con:
+            con.execute("create table edges(src text, dst text, kind text, weight real)")
+            con.executemany("insert into edges values (?,?,'co_author',?)",
+                            [("Ada", "Bo", 3), ("Bo", "Cy", 1)])
+            con.execute("create table papers(arxiv_id text, published text, title text)")
+        for who, names in [("Ada", ["Bo"]), ("Bo", ["Ada", "Cy"]), ("Cy", ["Bo"])]:
+            result = self.cli("kg_query.py", "coauthors", who, "--db", out)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual([line.split()[-1] for line in result.stdout.splitlines()], names)
+        profile = self.cli("kg_query.py", "author", "Bo", "--db", out)
+        self.assertIn("Ada(3), Cy(1)", profile.stdout)
+
     def test_malformed_rebuild_preserves_last_good_papers_and_citations(self):
         import duckdb
         src = self.work / "source.duckdb"

@@ -30,6 +30,14 @@ def q(con, sql, args=()):
     return con.execute(sql, args).fetchall()
 
 
+def coauthor_rows(con, name, limit):
+    # Each collaboration is stored only once, with the names in lexical order.
+    return q(con, """select dst as colleague, weight from edges where kind='co_author' and src=?
+                     union all
+                     select src as colleague, weight from edges where kind='co_author' and dst=? and src<>dst
+                     order by weight desc, colleague limit ?""", [name, name, limit])
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("--db", default=DB, help="existing SQLite knowledge base (default: kg.db)")
@@ -139,16 +147,11 @@ def main():
         print(f"{name}: {len(papers)} papers (showing up to {limit})")
         for p in papers:
             print(f"  [{p['published'][:10]}] {p['arxiv_id']}  {p['title'][:80]}")
-        co = q(con, """select dst, weight from edges
-                       where kind='co_author' and src=? order by weight desc limit 5""", [name])
-        print("  top co-authors: " + ", ".join(f"{c['dst']}({int(c['weight'])})" for c in co))
+        co = coauthor_rows(con, name, 5)
+        print("  top co-authors: " + ", ".join(f"{row['colleague']}({int(row['weight'])})" for row in co))
     elif cmd == "coauthors":
-        name = rest[0]
-        rows = q(con, """select dst, weight from edges
-                         where kind='co_author' and src=? order by weight desc limit ?""",
-                 [name, limit])
-        for r in rows:
-            print(f"{int(r['weight']):3d}x  {r['dst']}")
+        for row in coauthor_rows(con, rest[0], limit):
+            print(f"{int(row['weight']):3d}x  {row['colleague']}")
     elif cmd == "theme":
         th = rest[0]
         rows = q(con, """select p.arxiv_id, p.title, p.published, p.primary_category
